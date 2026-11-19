@@ -1,0 +1,47 @@
+{
+  "id": "end-of-unit-3-test-accel-math-6",
+  "title": "End of Unit 3 Test (Accelerated Math 6, Lessons 15–21)",
+  "createdAt": "2026-11-19T00:00:00.000Z",
+  "criteria": {
+    "fromDate": "2026-11-19",
+    "toDate": "2026-11-19",
+    "domains": [
+      "NS"
+    ],
+    "minDiff": 1,
+    "maxDiff": 5,
+    "count": 30
+  },
+  "questionIds": [
+    "EU3-01",
+    "EU3-02",
+    "EU3-03",
+    "EU3-04",
+    "EU3-05",
+    "EU3-06",
+    "EU3-07",
+    "EU3-08",
+    "EU3-09",
+    "EU3-10",
+    "EU3-11",
+    "EU3-12",
+    "EU3-13",
+    "EU3-14",
+    "EU3-15",
+    "EU3-16",
+    "EU3-17",
+    "EU3-18",
+    "EU3-19",
+    "EU3-20",
+    "EU3-21",
+    "EU3-22",
+    "EU3-23",
+    "EU3-24",
+    "EU3-25",
+    "EU3-26",
+    "EU3-27",
+    "EU3-28",
+    "EU3-29",
+    "EU3-30"
+  ]
+}
