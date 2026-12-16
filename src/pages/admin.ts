@@ -5,7 +5,19 @@ import * as drive from '../drive';
 import { Engine, newId, sessionStatus } from '../engine';
 import { type FileIds, openAppFolder, updateJson } from '../store';
 import type { Assignment, AssignmentsFile, CurrentFile, Paper, Session, SessionsFile } from '../types';
-import { $, ago, domainBars, drawPath, errorText, esc, fmtWhen, setStatus, showOnly, withLoadingGuard } from '../ui';
+import {
+  $,
+  ago,
+  domainBars,
+  drawPath,
+  errorText,
+  esc,
+  fmtWhen,
+  setStatus,
+  setStatusPill,
+  showOnly,
+  withLoadingGuard
+} from '../ui';
 
 const show = (id: string) => showOnly(['signin', 'loading', 'main'], id);
 
@@ -66,8 +78,6 @@ async function pollLive(force = false): Promise<void> {
   } catch {}
 }
 
-const STATUS_LABEL = { live: 'Active', idle: 'Idle', finished: 'Finished' } as const;
-
 function renderLive(): void {
   const s = live && !live.finishedAt ? live : null;
   $('#liveEmpty').classList.toggle('hide', !!s);
@@ -78,9 +88,7 @@ function renderLive(): void {
     pill.textContent = '';
     return;
   }
-  const status = sessionStatus(s);
-  pill.className = `pill ${status === 'finished' ? 'done' : status}`;
-  pill.textContent = STATUS_LABEL[status];
+  setStatusPill(pill, sessionStatus(s));
   const rs = s.responses;
   $('#liveTitle').textContent = `${s.title} · started ${fmtWhen(s.startedAt)}`;
   $('#liveQ').textContent = `${Math.min(rs.length + 1, s.testLength)} / ${s.testLength}`;

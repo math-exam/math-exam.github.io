@@ -4,7 +4,7 @@ import * as drive from '../drive';
 import { type Engine, sessionStatus } from '../engine';
 import { openAppFolder } from '../store';
 import type { CurrentFile, ResponseRecord, Session, SessionsFile } from '../types';
-import { $, domainBars, drawPath, errorText, esc, showOnly, withLoadingGuard } from '../ui';
+import { $, domainBars, drawPath, errorText, esc, setStatusPill, showOnly, withLoadingGuard } from '../ui';
 
 const show = (id: string) => showOnly(['signin', 'loading', 'detail'], id);
 const params = new URLSearchParams(location.search);
@@ -55,15 +55,7 @@ function render(): void {
   const status = sessionStatus(s);
   document.title = `${document.title.split(' — ')[0]} — ${s.name}`;
   $('#sessionTitle').textContent = s.title;
-  $('#statusPill').className = `pill ${status === 'finished' ? 'done' : status}`;
-  $('#statusPill').textContent =
-    status === 'finished'
-      ? s.endedReason === 'ended-in-admin'
-        ? 'Ended early'
-        : 'Finished'
-      : status === 'idle'
-        ? 'Idle'
-        : 'Active';
+  setStatusPill($('#statusPill'), status, s.endedReason);
   $('#studentName').textContent = s.name;
   $('#score').textContent = `${sum.correct} / ${sum.total}`;
   $('#level').textContent = sum.practiceLevel ? `L${sum.practiceLevel}` : '—';

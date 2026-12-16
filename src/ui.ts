@@ -1,4 +1,4 @@
-import type { Domains, ResponseRecord } from './types';
+import type { Domains, ResponseRecord, Session } from './types';
 
 export const $ = <T extends HTMLElement = HTMLElement>(sel: string): T => {
   const el = document.querySelector<T>(sel);
@@ -81,6 +81,22 @@ export function drawPath(svg: SVGElement, rs: Pick<ResponseRecord, 'diff' | 'isC
     labels +
     `<path d="${line}" fill="none" stroke="#4F46E5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` +
     dots;
+}
+
+export function setStatusPill(
+  el: HTMLElement,
+  status: 'finished' | 'idle' | 'live',
+  endedReason: Session['endedReason'] = null
+): void {
+  el.className = `pill ${status === 'finished' ? 'done' : status}`;
+  el.textContent =
+    status === 'finished'
+      ? endedReason === 'ended-in-admin'
+        ? 'Ended early'
+        : 'Finished'
+      : status === 'idle'
+        ? 'Idle'
+        : 'Active';
 }
 
 export function domainBars(
