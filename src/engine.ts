@@ -4,9 +4,9 @@ import type {
   Assignment,
   Bank,
   Domains,
+  Focus,
   Insight,
   Paper,
-  PaperCriteria,
   Question,
   QuestionView,
   ResponseRecord,
@@ -16,6 +16,20 @@ import type {
 
 export function newId(): string {
   return Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function datePass(q: Question, focus: Focus | null): boolean {
+  if (!focus || !focus.dates.length) return true;
+  return focus.dates.includes(q.addedAt ?? '');
+}
+
+function matchesFocus(q: Question, focus: Focus): boolean {
+  return (
+    focus.domains.includes(q.dom) ||
+    (q.tags?.some(t => focus.tags.includes(t)) ?? false) ||
+    (!!q.module && focus.modules.includes(q.module)) ||
+    (!!q.lesson && focus.lessons.includes(q.lesson))
+  );
 }
 
 export function shuffle<T>(a: T[]): T[] {
@@ -42,7 +56,7 @@ export class Engine {
     return this.domains[dom]?.name ?? dom;
   }
 
-  startSession(name: string, assignment: Assignment, papers: Map<string, Paper>, used: Set<string>): Session {
+  startSession(name: string, assignment: Assignment, papers: Map<string, Paper>): Session {
     const now = new Date().toISOString();
     let paperQuestionIds: string[] | null = null;
     if (assignment.kind === 'paper' || assignment.kind === 'custom') {
@@ -79,22 +93,22 @@ export class Engine {
     if (paperQuestionIds) {
       first = this.byId.get(paperQuestionIds[0])!;
     } else {
-      let pool = this.questions.filter(q => q.diff === START_DIFF && !used.has(q.id));
-      if (!pool.length) pool = this.questions.filter(q => q.diff === START_DIFF);
       const focus = s.focus;
+      let pool = this.questions.filter(q => q.diff === START_DIFF && datePass(q, focus));
+      if (!pool.length) pool = this.questions.filter(q => datePass(q, focus));
+      if (!pool.length) throw new Error(`No questions match the filters for "${assignment.title}".`);
       if (focus) {
-        const focused = pool.filter(q => focus.domains.includes(q.dom) || (q.tag && focus.tags.includes(q.tag)));
+        const focused = pool.filter(q => matchesFocus(q, focus));
         if (focused.length) pool = focused;
       }
       first = pool[Math.floor(Math.random() * pool.length)];
     }
-    this.serveQuestion(s, first, used);
+    this.serveQuestion(s, first);
     return s;
   }
 
-  private serveQuestion(s: Session, q: Question, used: Set<string>): void {
+  private serveQuestion(s: Session, q: Question): void {
     s.askedIds.push(q.id);
-    if (s.kind === 'adaptive') used.add(q.id);
     const order = shuffle([0, 1, 2, 3]);
     s.current = {
       id: q.id,
@@ -105,20 +119,19 @@ export class Engine {
     };
   }
 
-  private pickNext(s: Session, used: Set<string>): Question | null {
+  private pickNext(s: Session): Question | null {
     if (s.paperQuestionIds) {
       const id = s.paperQuestionIds[s.responses.length];
       return id ? (this.byId.get(id) ?? null) : null;
     }
     const asked = new Set(s.askedIds);
-    const pool = this.questions.filter(q => !asked.has(q.id) && !used.has(q.id));
-    const source = pool.length ? pool : this.questions.filter(q => !asked.has(q.id));
+    const focus = s.focus;
+    const source = this.questions.filter(q => !asked.has(q.id) && datePass(q, focus));
     if (!source.length) return null;
     const domCount: Record<string, number> = {};
     s.responses.forEach(r => {
       domCount[r.dom] = (domCount[r.dom] || 0) + 1;
     });
-    const focus = s.focus;
     let best: Question | null = null,
       bestScore = Infinity;
     for (const q of source) {
@@ -128,7 +141,9 @@ export class Engine {
       let sc = diffGap * 2 + domPenalty + jitter;
       if (focus) {
         if (focus.domains.includes(q.dom)) sc -= 1.5;
-        if (q.tag && focus.tags.includes(q.tag)) sc -= 3;
+        if (q.tags?.some(t => focus.tags.includes(t))) sc -= 3;
+        if (q.module && focus.modules.includes(q.module)) sc -= 3;
+        if (q.lesson && focus.lessons.includes(q.lesson)) sc -= 3;
       }
       if (sc < bestScore) {
         bestScore = sc;
@@ -154,7 +169,7 @@ export class Engine {
     };
   }
 
-  answer(s: Session, chosenIndex: number, used: Set<string>): AnswerResult {
+  answer(s: Session, chosenIndex: number): AnswerResult {
     const cur = s.current;
     const q = cur && this.byId.get(cur.id);
     if (!cur || !q || s.finishedAt) throw new Error('No question to answer.');
@@ -190,10 +205,10 @@ export class Engine {
     if (s.responses.length >= s.testLength) {
       this.finish(s, null);
     } else {
-      const qNext = this.pickNext(s, used);
+      const qNext = this.pickNext(s);
       if (!qNext) this.finish(s, 'bank-exhausted');
       else {
-        this.serveQuestion(s, qNext, used);
+        this.serveQuestion(s, qNext);
         next = this.publicQuestion(s);
       }
     }
@@ -333,40 +348,6 @@ export class Engine {
     }
     if (s.finishedAt) out.push({ tone: 'good', text: 'Test complete.' });
     return out;
-  }
-
-  buildPaper(opts: {
-    title: string;
-    fromDate: string | null;
-    toDate: string | null;
-    domains: string[];
-    minDiff: number;
-    maxDiff: number;
-    count: number | null;
-  }): Paper {
-    const dom = opts.domains.length ? opts.domains.filter(d => this.domains[d]) : Object.keys(this.domains);
-    const lo = Number.isFinite(opts.minDiff) ? opts.minDiff : 1;
-    const hi = Number.isFinite(opts.maxDiff) ? opts.maxDiff : 5;
-    let pool = this.questions.filter(q => dom.includes(q.dom) && q.diff >= lo && q.diff <= hi);
-    if (opts.fromDate) pool = pool.filter(q => (q.addedAt || '') >= opts.fromDate!);
-    if (opts.toDate) pool = pool.filter(q => (q.addedAt || '') <= opts.toDate!);
-    const n = opts.count && opts.count > 0 ? Math.floor(opts.count) : pool.length;
-    const chosen = shuffle(pool).slice(0, n);
-    const criteria: PaperCriteria = {
-      fromDate: opts.fromDate,
-      toDate: opts.toDate,
-      domains: dom,
-      minDiff: lo,
-      maxDiff: hi,
-      count: n
-    };
-    return {
-      id: newId(),
-      title: (opts.title || 'Untitled paper').slice(0, 80),
-      createdAt: new Date().toISOString(),
-      criteria,
-      questionIds: chosen.map(q => q.id)
-    };
   }
 }
 

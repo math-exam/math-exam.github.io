@@ -1,12 +1,11 @@
 import { AuthError } from './auth';
 import { APP_NAME } from './config';
 import * as drive from './drive';
-import type { AppState, AssignmentsFile, CurrentFile, SessionsFile } from './types';
+import type { AssignmentsFile, CurrentFile, SessionsFile } from './types';
 
 export const FILE_NAMES = {
   current: 'current.json',
   sessions: 'sessions.json',
-  state: 'state.json',
   assignments: 'assignments.json'
 } as const;
 export type FileKey = keyof typeof FILE_NAMES;
@@ -15,7 +14,6 @@ export type FileIds = Record<FileKey, string>;
 const DEFAULTS: { [K in FileKey]: unknown } = {
   current: { session: null, writerId: null } satisfies CurrentFile,
   sessions: { sessions: [] } satisfies SessionsFile,
-  state: { usedQuestionIds: [], lastActivityAt: null } satisfies AppState,
   assignments: { assignments: [] } satisfies AssignmentsFile
 };
 

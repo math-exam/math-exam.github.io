@@ -112,8 +112,7 @@ describe('Question Schema Validation', () => {
         correct: 0,
         why: 'Addition explanation',
         tip: 'Tip here',
-        img: undefined,
-        tag: undefined
+        img: undefined
       };
       const errors = validateQuestion(validQuestion);
       expect(errors).toHaveLength(0);
@@ -143,8 +142,7 @@ describe('Question Schema Validation', () => {
         correct: 0,
         why: '',
         tip: '',
-        img: undefined,
-        tag: undefined
+        img: undefined
       };
       const errors = validateQuestion(invalidQuestion);
       expect(errors).toContain('Invalid domain: INVALID. Must be one of NS, RP, EE, G, SP');
@@ -160,8 +158,7 @@ describe('Question Schema Validation', () => {
         correct: 0,
         why: '',
         tip: '',
-        img: undefined,
-        tag: undefined
+        img: undefined
       };
       const errors = validateQuestion(invalidQuestion);
       expect(errors).toContain('Invalid difficulty: 10. Must be one of 1, 2, 3, 4, 5');
@@ -177,8 +174,7 @@ describe('Question Schema Validation', () => {
         correct: 0,
         why: '',
         tip: '',
-        img: undefined,
-        tag: undefined
+        img: undefined
       };
       const errors = validateQuestion(invalidQuestion);
       expect(errors).toContain('opts must have exactly 4 options, got 3');
@@ -194,8 +190,7 @@ describe('Question Schema Validation', () => {
         correct: 5 as unknown as number,
         why: '',
         tip: '',
-        img: undefined,
-        tag: undefined
+        img: undefined
       };
       const errors = validateQuestion(invalidQuestion);
       expect(errors).toContain('correct must be an integer between 0 and 3, got 5');
@@ -214,8 +209,7 @@ describe('Question Schema Validation', () => {
           correct: 0,
           why: '',
           tip: '',
-          img: undefined,
-          tag: undefined
+          img: undefined
         },
         {
           id: 'q2',
@@ -226,8 +220,7 @@ describe('Question Schema Validation', () => {
           correct: 1,
           why: '',
           tip: '',
-          img: undefined,
-          tag: undefined
+          img: undefined
         },
         {
           id: 'q3',
@@ -238,8 +231,7 @@ describe('Question Schema Validation', () => {
           correct: 2,
           why: '',
           tip: '',
-          img: undefined,
-          tag: undefined
+          img: undefined
         }
       ];
       const errors = validateQuestionBulk(questions);
@@ -257,8 +249,7 @@ describe('Question Schema Validation', () => {
           correct: 0,
           why: '',
           tip: '',
-          img: undefined,
-          tag: undefined
+          img: undefined
         },
         {
           id: 'q2',
@@ -269,8 +260,7 @@ describe('Question Schema Validation', () => {
           correct: 0,
           why: '',
           tip: '',
-          img: undefined,
-          tag: undefined
+          img: undefined
         }
       ];
       const errors = validateQuestionBulk(questions);
@@ -290,8 +280,7 @@ describe('Question Schema Validation', () => {
           correct: 0,
           why: '',
           tip: '',
-          img: undefined,
-          tag: undefined
+          img: undefined
         },
         {
           id: 'abc',
@@ -302,8 +291,7 @@ describe('Question Schema Validation', () => {
           correct: 0,
           why: '',
           tip: '',
-          img: undefined,
-          tag: undefined
+          img: undefined
         }
       ];
       const errors = validateQuestionBulk(questions);

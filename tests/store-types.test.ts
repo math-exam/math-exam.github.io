@@ -5,13 +5,12 @@ describe('FILE_NAMES', () => {
     const { FILE_NAMES } = await import('../src/store');
     expect(FILE_NAMES.current).toBe('current.json');
     expect(FILE_NAMES.sessions).toBe('sessions.json');
-    expect(FILE_NAMES.state).toBe('state.json');
     expect(FILE_NAMES.assignments).toBe('assignments.json');
   });
 
-  it('has exactly 4 file names', async () => {
+  it('has exactly 3 file names', async () => {
     const { FILE_NAMES } = await import('../src/store');
-    expect(Object.keys(FILE_NAMES)).toHaveLength(4);
+    expect(Object.keys(FILE_NAMES)).toHaveLength(3);
   });
 
   it('all FILE_NAMES values are const strings', async () => {

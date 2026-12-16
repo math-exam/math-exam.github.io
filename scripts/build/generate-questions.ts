@@ -1127,7 +1127,7 @@ function T_G1a() {
     if (!opts) return null;
     const why = `A square has 4 equal sides: ${s} + ${s} + ${s} + ${s} = ${p}.`;
     const tip = `Perimeter is the distance all the way around a shape — add every side.`;
-    return { dom: 'G', diff: 1, q, opts, correct: 0, why, tip, tag: 'perimeter' };
+    return { dom: 'G', diff: 1, q, opts, correct: 0, why, tip, tags: ['perimeter'] };
   } else {
     const l = ri(3, 25),
       w = ri(2, l - 1);
@@ -1138,7 +1138,7 @@ function T_G1a() {
     if (!opts) return null;
     const why = `Add all four sides: ${l} + ${w} + ${l} + ${w} = ${p}.`;
     const tip = `A rectangle's perimeter is 2 × (length + width).`;
-    return { dom: 'G', diff: 1, q, opts, correct: 0, why, tip, tag: 'perimeter' };
+    return { dom: 'G', diff: 1, q, opts, correct: 0, why, tip, tags: ['perimeter'] };
   }
 }
 
@@ -1167,7 +1167,7 @@ function T_G1b() {
   if (!opts) return null;
   const why = `A ${name} has ${sides} sides.`;
   const tip = `Learn the prefixes: penta = 5, hexa = 6, hepta = 7, octa = 8, nona = 9, deca = 10.`;
-  return { dom: 'G', diff: 1, q, opts, correct: 0, why, tip, tag: 'polygon' };
+  return { dom: 'G', diff: 1, q, opts, correct: 0, why, tip, tags: ['polygon'] };
 }
 
 function T_G2a() {
@@ -1181,7 +1181,7 @@ function T_G2a() {
   if (!opts) return null;
   const why = `Area of a rectangle = length × width = ${l} × ${w} = ${a}.`;
   const tip = `Area of a rectangle is length times width; perimeter is the sum of the sides.`;
-  return { dom: 'G', diff: 2, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 2, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 const ANGLE_FACTS = [
@@ -1222,7 +1222,7 @@ function T_G2b() {
   const opts = opt(f.a, f.wrongs);
   if (!opts) return null;
   const tip = `Right angle = 90°, straight line = 180°, full turn = 360°, triangle angles sum to 180°.`;
-  return { dom: 'G', diff: 2, q: f.q, opts, correct: 0, why: f.why, tip, tag: 'angles' };
+  return { dom: 'G', diff: 2, q: f.q, opts, correct: 0, why: f.why, tip, tags: ['angles'] };
 }
 
 const PARA_PHRASINGS = (base, height) => [
@@ -1241,7 +1241,7 @@ function T_G2c() {
   if (!opts) return null;
   const why = `Area of a parallelogram = base × height = ${base} × ${height} = ${area}.`;
   const tip = `A parallelogram's area formula is the same as a rectangle's — base × height — no ½ needed.`;
-  return { dom: 'G', diff: 2, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 2, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 function T_G3a() {
@@ -1256,7 +1256,7 @@ function T_G3a() {
   if (!opts) return null;
   const why = `Area of a triangle = ½ × base × height = ½ × ${base} × ${height} = ${area}.`;
   const tip = `Don't forget the ½ in the triangle area formula.`;
-  return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 function T_G3b() {
@@ -1273,7 +1273,7 @@ function T_G3b() {
     if (!opts) return null;
     const why = `Volume of a rectangular prism = length × width × height = ${l} × ${w} × ${h} = ${v}.`;
     const tip = `Volume multiplies all three dimensions together.`;
-    return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tag: 'volume' };
+    return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tags: ['volume'] };
   } else {
     const x = ri(1, 12) * pick([1, -1]);
     const y = ri(1, 12) * pick([1, -1]);
@@ -1285,7 +1285,7 @@ function T_G3b() {
     if (!opts) return null;
     const why = `${x < 0 ? 'Negative x moves left' : 'Positive x moves right'} and ${y < 0 ? 'negative y moves down' : 'positive y moves up'} — that's Quadrant ${quad}.`;
     const tip = `Quadrants go counter-clockwise from the upper right: I (+,+), II (−,+), III (−,−), IV (+,−).`;
-    return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tag: 'coordinate' };
+    return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tags: ['coordinate'] };
   }
 }
 
@@ -1303,7 +1303,7 @@ function T_G3c() {
   if (!opts) return null;
   const why = `Area only uses the base and the perpendicular height: ${base} × ${height} = ${area}. The slanted side (${slant} ft) isn't needed.`;
   const tip = `For a parallelogram, area = base × height, where height is the straight up-and-down distance — not the slanted side length.`;
-  return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 function T_G3d() {
@@ -1320,7 +1320,7 @@ function T_G3d() {
   if (!opts) return null;
   const why = `Area of a trapezoid = ½ × (base₁ + base₂) × height = ½ × (${b1} + ${b2}) × ${height} = ½ × ${sum} × ${height} = ${area}.`;
   const tip = `Add the two parallel sides first, multiply by the height, then take half — don't forget the ½.`;
-  return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 function T_G3e() {
@@ -1335,7 +1335,7 @@ function T_G3e() {
   if (!opts) return null;
   const why = `A rectangle's diagonal always splits it into two equal-area triangles, so one triangle's area is (${l} × ${w}) ÷ 2 = ${l * w} ÷ 2 = ${area} m².`;
   const tip = `A diagonal cuts a rectangle into two equal right triangles — just take half the rectangle's area.`;
-  return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 3, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 function T_G4a() {
@@ -1352,7 +1352,7 @@ function T_G4a() {
   if (!opts) return null;
   const why = `${askLength ? 'Length' : 'Width'} = area ÷ ${askLength ? 'width' : 'length'} = ${area} ÷ ${known} = ${target}.`;
   const tip = `If area = length × width, then the missing side = area ÷ the known side.`;
-  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 function T_G4b() {
@@ -1371,7 +1371,7 @@ function T_G4b() {
   if (!opts) return null;
   const why = `The ${shareX ? 'x' : 'y'}-values match, so it's a ${shareX ? 'vertical' : 'horizontal'} line. Distance = |${a} − ${b}| = ${dist}.`;
   const tip = `When two points share an x (or y) value, subtract the coordinates that differ to get the distance.`;
-  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tag: 'coordinate' };
+  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tags: ['coordinate'] };
 }
 
 function T_G4c() {
@@ -1388,7 +1388,7 @@ function T_G4c() {
   if (!opts) return null;
   const why = `${askBase ? 'Base' : 'Height'} = area ÷ ${askBase ? 'height' : 'base'} = ${area} ÷ ${known} = ${target}.`;
   const tip = `Since area = base × height, the missing dimension = area ÷ the one you already know.`;
-  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 function T_G4d() {
@@ -1403,7 +1403,7 @@ function T_G4d() {
   if (!opts) return null;
   const why = `Add the area of all 6 faces: 2(${l}×${w}) + 2(${l}×${h}) + 2(${w}×${h}) = ${2 * l * w} + ${2 * l * h} + ${2 * w * h} = ${sa}.`;
   const tip = `Surface area = the sum of every face's area. A box has 3 pairs of matching faces: 2(lw + lh + wh).`;
-  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tag: 'surface-area' };
+  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tags: ['surface-area'] };
 }
 
 function T_G4e() {
@@ -1421,7 +1421,7 @@ function T_G4e() {
   if (!opts) return null;
   const why = `Find each rectangle's area separately, then add them: (${l1}×${w1}) + (${l2}×${w2}) = ${a1} + ${a2} = ${total}.`;
   const tip = `Break a composite shape into simple rectangles, find each area, then add them together.`;
-  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 function T_G4f() {
@@ -1436,7 +1436,7 @@ function T_G4f() {
     if (!opts) return null;
     const why = `Circumference = 2πr = 2 × π × ${r} = ${c}π m.`;
     const tip = `Circumference = 2 × π × radius. Leave your answer in terms of π unless told to use 3.14.`;
-    return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tag: 'circle' };
+    return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tags: ['circle'] };
   } else {
     const a = r * r;
     const q = `A circle has a radius of ${r} m. What is its area, in terms of π?`;
@@ -1445,7 +1445,7 @@ function T_G4f() {
     if (!opts) return null;
     const why = `Area = πr² = π × ${r}² = ${a}π m².`;
     const tip = `Area = π × radius² — square the radius, then attach π.`;
-    return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tag: 'circle' };
+    return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tags: ['circle'] };
   }
 }
 
@@ -1466,7 +1466,7 @@ function T_G4g() {
   if (!opts) return null;
   const why = `Divide each dimension by the cube's side length: ${fmtNum(l)} ÷ ${fmtNum(edge)} = ${nl}, ${fmtNum(w)} ÷ ${fmtNum(edge)} = ${nw}, and ${fmtNum(h)} ÷ ${fmtNum(edge)} = ${nh}. Multiply: ${nl} × ${nw} × ${nh} = ${totalCubes} cubes.`;
   const tip = `Find how many cube-lengths fit along each dimension, then multiply those three counts together.`;
-  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tag: 'volume' };
+  return { dom: 'G', diff: 4, q, opts, correct: 0, why, tip, tags: ['volume'] };
 }
 
 function T_G5a() {
@@ -1479,7 +1479,7 @@ function T_G5a() {
   if (!opts) return null;
   const why = `Volume of a cube = side³ = ${s} × ${s} × ${s} = ${v}.`;
   const tip = `A cube's volume is the side length cubed, not tripled.`;
-  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tag: 'volume' };
+  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tags: ['volume'] };
 }
 
 function T_G5b() {
@@ -1495,7 +1495,7 @@ function T_G5b() {
   if (!opts) return null;
   const why = `Area = ½ × base × height, so ${area} = ½ × ${base} × h = ${base / 2}h, giving h = ${h}.`;
   const tip = `Rearrange the area formula: height = (2 × area) ÷ base.`;
-  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 function T_G5c() {
@@ -1511,7 +1511,7 @@ function T_G5c() {
   if (!opts) return null;
   const why = `Area of a parallelogram = base × height = ${base} × ${height} = ${fmtNum(area)} cm².`;
   const tip = `Multiply base by height even when the height is a decimal — line up the decimal point carefully.`;
-  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 function T_G5d() {
@@ -1524,7 +1524,7 @@ function T_G5d() {
   if (!opts) return null;
   const why = `Surface area of a cube = 6 × side², so side² = ${sa} ÷ 6 = ${s * s}, and side = √${s * s} = ${s}.`;
   const tip = `Work backwards: divide the surface area by 6 to get one face's area, then take the square root.`;
-  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tag: 'surface-area' };
+  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tags: ['surface-area'] };
 }
 
 const PRISM_TRIPLES = [
@@ -1547,7 +1547,7 @@ function T_G5e() {
   if (!opts) return null;
   const why = `Add the two triangular ends and the three rectangular sides: 2 × (½ × ${a} × ${b}) + (${a} + ${b} + ${c}) × ${depth} = ${2 * triArea} + ${(a + b + c) * depth} = ${sa}.`;
   const tip = `A triangular prism's surface area = 2 × (triangle area) + (triangle's perimeter × prism length) — picture unfolding it into a net.`;
-  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tag: 'surface-area' };
+  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tags: ['surface-area'] };
 }
 
 function T_G5f() {
@@ -1562,7 +1562,7 @@ function T_G5f() {
     if (!opts) return null;
     const why = `Area = πr², so r² = ${a}, and r = √${a} = ${r} m.`;
     const tip = `Working backwards from area: cancel the π, then take the square root to undo the square.`;
-    return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tag: 'circle' };
+    return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tags: ['circle'] };
   } else {
     const c = 2 * r;
     const d = 2 * r;
@@ -1572,7 +1572,7 @@ function T_G5f() {
     if (!opts) return null;
     const why = `Circumference = πd, so d = ${c}π ÷ π = ${d} m.`;
     const tip = `Circumference = π × diameter — cancel the π to find the diameter.`;
-    return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tag: 'circle' };
+    return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tags: ['circle'] };
   }
 }
 
@@ -1588,7 +1588,7 @@ function T_G5g() {
   if (!opts) return null;
   const why = `Area = ½ × base × height, so height = (2 × area) ÷ base = (2 × ${fmtNum(area)}) ÷ ${fmtNum(base)} = ${fmtNum(height)} cm.`;
   const tip = `Rearrange the triangle area formula: height = (2 × area) ÷ base — this works the same way with decimals.`;
-  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tag: 'area' };
+  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tags: ['area'] };
 }
 
 function T_G5h() {
@@ -1610,7 +1610,7 @@ function T_G5h() {
   if (!opts) return null;
   const why = `The horizontal leg AB has length ${legA} and the vertical leg AC has length ${legB}. By the Pythagorean theorem, ${legA}² + ${legB}² = ${hyp}², so the hypotenuse is ${hyp}. Area = ½ × ${legA} × ${legB} = ${area} sq units.`;
   const tip = `On a coordinate grid, legs parallel to the axes come from subtracting coordinates; then use the Pythagorean theorem for the hypotenuse and ½ × leg × leg for the area.`;
-  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tag: 'coordinate' };
+  return { dom: 'G', diff: 5, q, opts, correct: 0, why, tip, tags: ['coordinate'] };
 }
 
 /* ================= STATISTICS (SP) ================= */
@@ -1955,7 +1955,7 @@ if (bad) {
 const today = new Date().toISOString().slice(0, 10);
 all.forEach(q => {
   q.addedAt = today;
-  q.source = 'generated';
+  q.tags = [...(q.tags || []), 'source-generated'];
 });
 
 const out = {

@@ -15,11 +15,10 @@ export interface Question {
   why: string;
   tip: string;
   img?: string;
-  tag?: string;
-  addedAt?: string;
+  tags?: string[];
   module?: string;
   lesson?: string;
-  source?: string;
+  addedAt?: string;
 }
 
 export interface Bank {
@@ -48,6 +47,9 @@ export interface Paper {
 export interface Focus {
   domains: string[];
   tags: string[];
+  modules: string[];
+  lessons: string[];
+  dates: string[];
   note: string;
 }
 
@@ -63,11 +65,6 @@ export type Assignment =
 
 export interface AssignmentsFile {
   assignments: Assignment[];
-}
-
-export interface AppState {
-  usedQuestionIds: string[];
-  lastActivityAt: string | null;
 }
 
 export interface ResponseRecord {

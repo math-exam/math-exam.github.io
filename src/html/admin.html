@@ -82,79 +82,67 @@
           </section>
 
           <section class="card mt18">
-            <div class="section-title" style="margin-top: 0"><h2>Active assignments</h2></div>
+            <div class="section-title" style="margin-top: 0"><h2>Active tests</h2></div>
             <div class="sess-list" id="assignList"></div>
 
-            <div class="section-title mt18"><h2>Add a paper</h2></div>
-            <div class="sess-list" id="paperList"></div>
-
-            <div class="section-title mt18"><h2>Add an adaptive test</h2></div>
-            <div class="form-grid">
-              <div>
-                <label for="adTitle">Title</label><input type="text" id="adTitle" placeholder="Adaptive practice" />
-              </div>
-              <div><label for="adLength">Questions</label><input type="number" id="adLength" min="5" max="100" /></div>
+            <div class="tabs mt18" id="addTabs">
+              <button type="button" class="tab-btn active" data-tab="paper">Add a paper</button>
+              <button type="button" class="tab-btn" data-tab="adaptive">Add an adaptive test</button>
             </div>
-            <label class="mt8">Focus domains (optional)</label>
-            <div class="check-row" id="adDomains"></div>
-            <label class="mt8">Focus topics (optional)</label>
-            <div class="check-row" id="adTags"></div>
-            <div class="mt18"><button class="btn small" id="adAssignBtn">Add adaptive test</button></div>
 
-            <div class="section-title mt18"><h2>Build a paper</h2></div>
-            <p class="fine">
-              A fixed set from the question bank, filtered by when questions were added, domain and difficulty.
-            </p>
-            <div class="form-grid mt8">
-              <div>
-                <label for="paperTitle">Title</label
-                ><input type="text" id="paperTitle" placeholder="e.g. Unit 1 review" />
+            <div class="tab-panel" id="tab-paper">
+              <div class="tag-picker">
+                <input type="text" id="paperPickInput" autocomplete="off" placeholder="Type to search papers…" />
               </div>
-              <div>
-                <label for="paperCount">Number of questions</label
-                ><input type="number" id="paperCount" min="1" max="200" placeholder="all matching" />
-              </div>
-              <div>
-                <label for="paperFrom">Added from</label
-                ><select id="paperFrom"></select>
-              </div>
-              <div>
-                <label for="paperTo">Added through</label
-                ><select id="paperTo"></select>
-              </div>
-              <div>
-                <label for="paperMinDiff">Min difficulty</label
-                ><select id="paperMinDiff">
-                  <option>1</option>
-                  <option>2</option>
-                  <option>3</option>
-                  <option>4</option>
-                  <option>5</option>
-                </select>
-              </div>
-              <div>
-                <label for="paperMaxDiff">Max difficulty</label
-                ><select id="paperMaxDiff">
-                  <option>1</option>
-                  <option>2</option>
-                  <option>3</option>
-                  <option>4</option>
-                  <option selected>5</option>
-                </select>
+              <div id="paperPicked" class="hide mt18">
+                <p class="fine">Based on: <b id="ppBaseTitle"></b> (<span id="ppBaseCount"></span> questions)</p>
+                <label for="ppTitle">Title</label>
+                <input type="text" id="ppTitle" />
+                <label class="mt8" for="ppTagsInput">Also add questions with these topics (optional)</label>
+                <div class="tag-picker">
+                  <input type="text" id="ppTagsInput" autocomplete="off" placeholder="Type to search topics…" />
+                  <div class="tag-chips" id="ppTagChips"></div>
+                </div>
+                <div class="mt18">
+                  <button class="btn small" id="ppAddBtn">Add paper</button>
+                  <button class="btn ghost small" id="ppCancelBtn">Cancel</button>
+                </div>
               </div>
             </div>
-            <label class="mt8">Domains (none checked = all)</label>
-            <div class="check-row" id="paperDomains"></div>
-            <div class="mt18">
-              <button class="btn small" id="genPaperBtn">Build &amp; add</button>
-              <span class="fine" id="paperMsg"></span>
-            </div>
-          </section>
 
-          <section class="card mt18">
-            <div class="section-title" style="margin-top: 0"><h2>Question bank</h2></div>
-            <p class="fine" id="bankLine"></p>
-            <button class="btn ghost small" id="resetBankBtn">Reset — allow repeats from the start</button>
+            <div class="tab-panel hide" id="tab-adaptive">
+              <div class="form-grid">
+                <div>
+                  <label for="adTitle">Title</label><input type="text" id="adTitle" placeholder="Adaptive practice" />
+                </div>
+                <div>
+                  <label for="adLength">Questions</label><input type="number" id="adLength" min="5" max="100" />
+                </div>
+              </div>
+              <label class="mt8">Focus domains (optional)</label>
+              <div class="check-row" id="adDomains"></div>
+              <label class="mt8" for="adTagsInput">Focus topics (optional)</label>
+              <div class="tag-picker">
+                <input type="text" id="adTagsInput" autocomplete="off" placeholder="Type to search topics…" />
+                <div class="tag-chips" id="adTagChips"></div>
+              </div>
+              <label class="mt8" for="adModuleInput">Focus modules (optional)</label>
+              <div class="tag-picker">
+                <input type="text" id="adModuleInput" autocomplete="off" placeholder="Type to search modules…" />
+                <div class="tag-chips" id="adModuleChips"></div>
+              </div>
+              <label class="mt8" for="adLessonInput">Focus lessons (optional)</label>
+              <div class="tag-picker">
+                <input type="text" id="adLessonInput" autocomplete="off" placeholder="Type to search lessons…" />
+                <div class="tag-chips" id="adLessonChips"></div>
+              </div>
+              <label class="mt8" for="adDatesInput">Added on (optional)</label>
+              <div class="tag-picker">
+                <input type="text" id="adDatesInput" autocomplete="off" placeholder="Type to search dates…" />
+                <div class="tag-chips" id="adDateChips"></div>
+              </div>
+              <div class="mt18"><button class="btn small" id="adAssignBtn">Add adaptive test</button></div>
+            </div>
           </section>
 
           <section class="card mt18">

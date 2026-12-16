@@ -66,7 +66,7 @@ function checkForUpdate() {
       var n = parseBuildInfo(t);
       if (!n) return;
       return getCachedBuildInfo().then(function (cached) {
-        if (cached && cached.commit === n.commit) {
+        if (cached && cached.commit === n.commit && cached.builtAt === n.builtAt) {
           log('up to date: ' + n.commit);
           notifyClients({ type: 'BUILD_STATUS', local: cached, remote: n, refreshed: false });
           return;

@@ -6,7 +6,6 @@ import { Engine, newId } from '../engine';
 import { ConflictError, type FileIds, openAppFolder, type SaveStatus, WriteQueue } from '../store';
 import type {
   AnswerResult,
-  AppState,
   Assignment,
   AssignmentsFile,
   CurrentFile,
@@ -25,9 +24,7 @@ let papers: Map<string, Paper>;
 let ids: FileIds;
 let assignments: AssignmentsFile;
 let sessions: SessionsFile;
-let state: AppState;
 let current: CurrentFile;
-let used = new Set<string>();
 const writerId = newId();
 
 let session: Session | null = null;
@@ -59,13 +56,11 @@ async function main(): Promise<void> {
   try {
     ({ engine, papers } = await staticData);
     ids = await openAppFolder();
-    [current, sessions, state, assignments] = await Promise.all([
+    [current, sessions, assignments] = await Promise.all([
       drive.readJson<CurrentFile>(ids.current),
       drive.readJson<SessionsFile>(ids.sessions),
-      drive.readJson<AppState>(ids.state),
       drive.readJson<AssignmentsFile>(ids.assignments)
     ]);
-    used = new Set(state.usedQuestionIds);
     renderHome();
     show('home');
   } catch (e) {
@@ -75,12 +70,6 @@ async function main(): Promise<void> {
 
 function firstName(): string {
   return user.displayName.split(' ')[0] || user.displayName;
-}
-
-function persistState(): void {
-  state.usedQuestionIds = [...used];
-  state.lastActivityAt = new Date().toISOString();
-  queue.write(ids.state, state);
 }
 
 function archive(s: Session): void {
@@ -135,10 +124,6 @@ function renderHome(): void {
     doneBox.appendChild(row);
   });
   if (!doneBox.children.length) doneBox.innerHTML = '<p class="fine">No finished tests yet.</p>';
-
-  const total = engine.questions.length;
-  $('#bankLine').textContent =
-    `Question bank: ${Math.max(0, total - used.size)} of ${total} fresh questions left before any repeats.`;
 }
 
 function todoRow(title: string, detail: string, action: string, onClick: () => void): HTMLElement {
@@ -162,7 +147,7 @@ function startTest(a: Assignment): void {
   )
     return;
   try {
-    session = engine.startSession(user.displayName, a, papers, used);
+    session = engine.startSession(user.displayName, a, papers);
   } catch (e) {
     alert(errorText(e));
     return;
@@ -174,7 +159,6 @@ function startTest(a: Assignment): void {
   }
   current = { session, writerId };
   queue.write(ids.current, current, true);
-  persistState();
   show('quiz');
   renderQuestion(engine.publicQuestion(session)!);
 }
@@ -225,10 +209,9 @@ function choose(i: number): void {
   const opts = $('#options').children as HTMLCollectionOf<HTMLButtonElement>;
   for (let k = 0; k < opts.length; k++) opts[k].disabled = true;
 
-  const result = engine.answer(session, i, used);
+  const result = engine.answer(session, i);
   if (result.finished) archive(session);
   else queue.write(ids.current, current);
-  persistState();
 
   for (let k = 0; k < opts.length; k++) {
     if (k === result.correctIndex) opts[k].classList.add('correct');

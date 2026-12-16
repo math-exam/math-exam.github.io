@@ -3,8 +3,6 @@
     "id": "EU3-01",
     "dom": "NS",
     "diff": 1,
-    "tag": "decimal-point-placement",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "24 × 35 = 840. Without recalculating, what is 2.4 × 3.5?",
     "opts": [
@@ -16,14 +14,16 @@
     "correct": 2,
     "why": "2.4 × 3.5 has 2 decimal places in all, so 840 becomes 8.40 = 8.4. Check: 2 × 3 = 6 and 3 × 4 = 12, so the answer is between 6 and 12.",
     "tip": "Estimate first to see where the decimal point must go.",
+    "tags": [
+      "decimal-point-placement",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-02",
     "dom": "NS",
     "diff": 1,
-    "tag": "divide-decimal-by-whole",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 17.6 ÷ 4?",
     "opts": [
@@ -35,14 +35,16 @@
     "correct": 3,
     "why": "4 × 4.4 = 17.6. Divide as usual and keep the decimal point in the quotient straight above the one in the dividend.",
     "tip": "Put the decimal point in the quotient directly above the one in the dividend.",
+    "tags": [
+      "divide-decimal-by-whole",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-03",
     "dom": "NS",
     "diff": 2,
-    "tag": "area-model",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "The large square is 1 whole. The shaded rectangle is 0.3 wide and 0.4 tall. What is the area of the shaded part, 0.3 × 0.4?",
     "img": "<svg viewBox=\"0 0 300 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:320px\"><rect x=\"20\" y=\"20\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"20\" y=\"40\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"20\" y=\"60\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"20\" y=\"80\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"20\" y=\"100\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"20\" y=\"120\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"20\" y=\"140\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"20\" y=\"160\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"20\" y=\"180\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"20\" y=\"200\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"40\" y=\"20\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"40\" y=\"40\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"40\" y=\"60\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"40\" y=\"80\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"40\" y=\"100\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"40\" y=\"120\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"40\" y=\"140\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"40\" y=\"160\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"40\" y=\"180\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"40\" y=\"200\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"60\" y=\"20\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"60\" y=\"40\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"60\" y=\"60\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"60\" y=\"80\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"60\" y=\"100\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"60\" y=\"120\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"60\" y=\"140\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"60\" y=\"160\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"60\" y=\"180\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"60\" y=\"200\" width=\"20\" height=\"20\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"80\" y=\"20\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"80\" y=\"40\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"80\" y=\"60\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"80\" y=\"80\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"80\" y=\"100\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"80\" y=\"120\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"80\" y=\"140\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"80\" y=\"160\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"80\" y=\"180\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"80\" y=\"200\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"100\" y=\"20\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"100\" y=\"40\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"100\" y=\"60\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"100\" y=\"80\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"100\" y=\"100\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"100\" y=\"120\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"100\" y=\"140\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"100\" y=\"160\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"100\" y=\"180\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"100\" y=\"200\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"120\" y=\"20\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"120\" y=\"40\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"120\" y=\"60\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"120\" y=\"80\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"120\" y=\"100\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"120\" y=\"120\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"120\" y=\"140\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"120\" y=\"160\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"120\" y=\"180\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"120\" y=\"200\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"140\" y=\"20\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"140\" y=\"40\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"140\" y=\"60\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"140\" y=\"80\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"140\" y=\"100\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"140\" y=\"120\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"140\" y=\"140\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"140\" y=\"160\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"140\" y=\"180\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"140\" y=\"200\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"160\" y=\"20\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"160\" y=\"40\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"160\" y=\"60\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"160\" y=\"80\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"160\" y=\"100\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"160\" y=\"120\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"160\" y=\"140\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"160\" y=\"160\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"160\" y=\"180\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"160\" y=\"200\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"180\" y=\"20\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"180\" y=\"40\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"180\" y=\"60\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"180\" y=\"80\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"180\" y=\"100\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"180\" y=\"120\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"180\" y=\"140\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"180\" y=\"160\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"180\" y=\"180\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"180\" y=\"200\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"200\" y=\"20\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"200\" y=\"40\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"200\" y=\"60\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"200\" y=\"80\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"200\" y=\"100\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"200\" y=\"120\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"200\" y=\"140\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"200\" y=\"160\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"200\" y=\"180\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><rect x=\"200\" y=\"200\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#2B3242\" stroke-width=\"1\"/><text x=\"20\" y=\"15\" font-size=\"13\" fill=\"#2B3242\" font-weight=\"700\">The whole square = 1 (10 × 10 grid)</text><text x=\"20\" y=\"235\" font-size=\"13\" fill=\"#4F46E5\" font-weight=\"700\">shaded width: 0.3</text><text x=\"230\" y=\"125\" font-size=\"13\" fill=\"#4F46E5\" font-weight=\"700\">height:</text><text x=\"230\" y=\"142\" font-size=\"13\" fill=\"#4F46E5\" font-weight=\"700\">0.4</text></svg>",
@@ -55,14 +57,16 @@
     "correct": 0,
     "why": "12 of the 100 small squares are shaded: 12/100 = 0.12. Also 3/10 × 4/10 = 12/100.",
     "tip": "Tenths times tenths gives hundredths.",
+    "tags": [
+      "area-model",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-04",
     "dom": "NS",
     "diff": 2,
-    "tag": "fractions-place-value",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Which shows 0.7 × 0.5 written as fractions and the correct product?",
     "opts": [
@@ -74,14 +78,16 @@
     "correct": 1,
     "why": "0.7 = 7/10 and 0.5 = 5/10. Multiply numerators and denominators: 35/100 = 0.35.",
     "tip": "Tenths × tenths = hundredths, so the denominator is 100.",
+    "tags": [
+      "fractions-place-value",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-05",
     "dom": "NS",
     "diff": 2,
-    "tag": "partial-products",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "The area model shows 3.2 × 4.6 broken into four parts. What number goes in the part marked ?",
     "img": "<svg viewBox=\"0 0 360 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:400px\"><rect x=\"60\" y=\"40\" width=\"180\" height=\"100\" fill=\"#EEF1F8\" stroke=\"#2B3242\" stroke-width=\"2\"/><rect x=\"240\" y=\"40\" width=\"40\" height=\"100\" fill=\"#FDE68A\" stroke=\"#2B3242\" stroke-width=\"2\"/><rect x=\"60\" y=\"140\" width=\"180\" height=\"40\" fill=\"#FDE68A\" stroke=\"#2B3242\" stroke-width=\"2\"/><rect x=\"240\" y=\"140\" width=\"40\" height=\"40\" fill=\"#FECACA\" stroke=\"#2B3242\" stroke-width=\"2\"/><g font-size=\"15\" font-weight=\"700\" fill=\"#2B3242\" text-anchor=\"middle\"><text x=\"150\" y=\"30\">3</text><text x=\"260\" y=\"30\">0.2</text><text x=\"40\" y=\"95\">4</text><text x=\"38\" y=\"165\">0.6</text><text x=\"150\" y=\"95\">12</text><text x=\"260\" y=\"95\">0.8</text><text x=\"150\" y=\"165\">1.8</text><text x=\"260\" y=\"165\" fill=\"#B91C1C\">?</text></g><text x=\"60\" y=\"210\" font-size=\"14\" fill=\"#2B3242\" font-weight=\"700\">Area model for 3.2 × 4.6</text></svg>",
@@ -94,14 +100,16 @@
     "correct": 0,
     "why": "The ? part is 0.2 × 0.6 = 0.12 (2 × 6 = 12, with 2 decimal places).",
     "tip": "Each part is one piece of the first factor times one piece of the second.",
+    "tags": [
+      "partial-products",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-06",
     "dom": "NS",
     "diff": 2,
-    "tag": "estimation",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Which is the best estimate of 6.9 × 0.48?",
     "opts": [
@@ -113,14 +121,16 @@
     "correct": 3,
     "why": "6.9 is about 7 and 0.48 is about 0.5, and 7 × 0.5 = 3.5. The exact product, 3.312, is close to 3.5.",
     "tip": "Round each number to something friendly, then check the size of your answer.",
+    "tags": [
+      "estimation",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-07",
     "dom": "NS",
     "diff": 2,
-    "tag": "multiply-decimals",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 2.4 × 0.03?",
     "opts": [
@@ -132,14 +142,16 @@
     "correct": 0,
     "why": "24 × 3 = 72. 2.4 is 24 tenths and 0.03 is 3 hundredths; tenths × hundredths = thousandths, so 72 thousandths = 0.072.",
     "tip": "Multiply as whole numbers, then use place value to place the decimal point.",
+    "tags": [
+      "multiply-decimals",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-08",
     "dom": "NS",
     "diff": 2,
-    "tag": "place-value",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "When you multiply a number in tenths by a number in hundredths, the product is in which place value?",
     "opts": [
@@ -151,14 +163,16 @@
     "correct": 3,
     "why": "Tenths × hundredths = (1/10) × (1/100) = 1/1000, so the product is in thousandths.",
     "tip": "Multiply the denominators: 10 × 100 = 1,000.",
+    "tags": [
+      "place-value",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-09",
     "dom": "NS",
     "diff": 2,
-    "tag": "long-division-decimal",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 86 ÷ 4?",
     "opts": [
@@ -170,14 +184,16 @@
     "correct": 1,
     "why": "4 goes into 86 twenty-one times with 2 left over. Write 86 as 86.0: 20 tenths ÷ 4 = 5 tenths. So 86 ÷ 4 = 21.5.",
     "tip": "When there is a remainder, add a decimal point and a zero and keep dividing.",
+    "tags": [
+      "long-division-decimal",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-10",
     "dom": "NS",
     "diff": 2,
-    "tag": "division-word-problem",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Four friends equally share a $27 prize. How much money does each friend get?",
     "opts": [
@@ -189,14 +205,16 @@
     "correct": 3,
     "why": "27 ÷ 4 = 6 R 3. 3 dollars = 300 cents, and 300 ÷ 4 = 75 cents. Each gets $6.75.",
     "tip": "Money answers need two decimal places.",
+    "tags": [
+      "division-word-problem",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-11",
     "dom": "NS",
     "diff": 2,
-    "tag": "divide-decimals",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "The picture shows 1.4 as 14 tenths, grouped into groups of 0.2 (2 tenths each). What is 1.4 ÷ 0.2?",
     "img": "<svg viewBox=\"0 0 360 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:420px\"><rect x=\"15\" y=\"40\" width=\"22\" height=\"50\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"39\" y=\"40\" width=\"22\" height=\"50\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"63\" y=\"40\" width=\"22\" height=\"50\" fill=\"#FDE68A\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"87\" y=\"40\" width=\"22\" height=\"50\" fill=\"#FDE68A\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"111\" y=\"40\" width=\"22\" height=\"50\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"135\" y=\"40\" width=\"22\" height=\"50\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"159\" y=\"40\" width=\"22\" height=\"50\" fill=\"#FDE68A\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"183\" y=\"40\" width=\"22\" height=\"50\" fill=\"#FDE68A\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"207\" y=\"40\" width=\"22\" height=\"50\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"231\" y=\"40\" width=\"22\" height=\"50\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"255\" y=\"40\" width=\"22\" height=\"50\" fill=\"#FDE68A\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"279\" y=\"40\" width=\"22\" height=\"50\" fill=\"#FDE68A\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"303\" y=\"40\" width=\"22\" height=\"50\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><rect x=\"327\" y=\"40\" width=\"22\" height=\"50\" fill=\"#C7D2FE\" stroke=\"#2B3242\" stroke-width=\"1.5\"/><text x=\"15\" y=\"25\" font-size=\"13\" font-weight=\"700\" fill=\"#2B3242\">14 tenths (= 1.4), each strip is 0.1; groups of 2 strips = 0.2</text><text x=\"15\" y=\"115\" font-size=\"13\" font-weight=\"700\" fill=\"#4F46E5\">How many groups of 0.2 fit in 1.4?</text></svg>",
@@ -209,14 +227,16 @@
     "correct": 0,
     "why": "There are 7 groups of 2 tenths in 14 tenths. As fractions, 14/10 ÷ 2/10 = 14 ÷ 2 = 7.",
     "tip": "Count the groups: 14 tenths ÷ 2 tenths = 7.",
+    "tags": [
+      "divide-decimals",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-12",
     "dom": "NS",
     "diff": 2,
-    "tag": "divide-by-powers-of-ten",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 5.2 ÷ 0.1?",
     "opts": [
@@ -228,14 +248,16 @@
     "correct": 0,
     "why": "There are 10 tenths in every 1, so 5.2 ÷ 0.1 = 52.",
     "tip": "Dividing by 0.1 gives a larger number (same as multiplying by 10).",
+    "tags": [
+      "divide-by-powers-of-ten",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-13",
     "dom": "NS",
     "diff": 2,
-    "tag": "divide-decimals",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 1.96 ÷ 0.5?",
     "opts": [
@@ -247,14 +269,16 @@
     "correct": 1,
     "why": "Move the decimal one place right in both numbers: 19.6 ÷ 5 = 3.92.",
     "tip": "Check: 0.5 × 3.92 = 1.96.",
+    "tags": [
+      "divide-decimals",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-14",
     "dom": "NS",
     "diff": 2,
-    "tag": "playback-speed",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Ichiro plays a 20-second movie at 4x speed. Which expression, and how long does it take?",
     "opts": [
@@ -266,14 +290,16 @@
     "correct": 2,
     "why": "Playing at 4x makes the movie 4 times faster, so time = length ÷ speed = 20 ÷ 4 = 5 seconds.",
     "tip": "Time to watch = movie length ÷ playback speed.",
+    "tags": [
+      "playback-speed",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-15",
     "dom": "NS",
     "diff": 2,
-    "tag": "playback-speed",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "A movie clip is 5.6 minutes long. How long does it take to watch at 0.5x speed (half speed)?",
     "opts": [
@@ -285,14 +311,16 @@
     "correct": 0,
     "why": "5.6 ÷ 0.5 = 56 ÷ 5 = 11.2 minutes. Half speed takes twice as long.",
     "tip": "Dividing by 0.5 is the same as multiplying by 2.",
+    "tags": [
+      "playback-speed",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-16",
     "dom": "NS",
     "diff": 3,
-    "tag": "multiply-decimals",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 0.8 × 0.05?",
     "opts": [
@@ -304,14 +332,16 @@
     "correct": 2,
     "why": "0.8 = 8/10 and 0.05 = 5/100. 8/10 × 5/100 = 40/1000 = 0.04.",
     "tip": "Tenths × hundredths = thousandths; 40 thousandths is 0.040 = 0.04.",
+    "tags": [
+      "multiply-decimals",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-17",
     "dom": "NS",
     "diff": 3,
-    "tag": "multiply-decimals",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 0.04 × 0.2?",
     "opts": [
@@ -323,14 +353,16 @@
     "correct": 3,
     "why": "4 × 2 = 8. 0.04 has 2 decimal places and 0.2 has 1, so the product has 3 decimal places: 0.008.",
     "tip": "Count the decimal places in both factors and add them.",
+    "tags": [
+      "multiply-decimals",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-18",
     "dom": "NS",
     "diff": 3,
-    "tag": "partial-products",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Use the area model parts 2, 0.7, 1.2 and 0.42 to find 2.7 × 1.6.",
     "img": "<svg viewBox=\"0 0 360 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:400px\"><rect x=\"60\" y=\"40\" width=\"180\" height=\"90\" fill=\"#EEF1F8\" stroke=\"#2B3242\" stroke-width=\"2\"/><rect x=\"240\" y=\"40\" width=\"63\" height=\"90\" fill=\"#FDE68A\" stroke=\"#2B3242\" stroke-width=\"2\"/><rect x=\"60\" y=\"130\" width=\"180\" height=\"54\" fill=\"#FDE68A\" stroke=\"#2B3242\" stroke-width=\"2\"/><rect x=\"240\" y=\"130\" width=\"63\" height=\"54\" fill=\"#FECACA\" stroke=\"#2B3242\" stroke-width=\"2\"/><g font-size=\"15\" font-weight=\"700\" fill=\"#2B3242\" text-anchor=\"middle\"><text x=\"150\" y=\"30\">2</text><text x=\"271\" y=\"30\">0.7</text><text x=\"42\" y=\"90\">1</text><text x=\"36\" y=\"162\">0.6</text><text x=\"150\" y=\"90\">2</text><text x=\"271\" y=\"90\">0.7</text><text x=\"150\" y=\"162\">1.2</text><text x=\"271\" y=\"162\">0.42</text></g><text x=\"60\" y=\"210\" font-size=\"14\" fill=\"#2B3242\" font-weight=\"700\">Area model for 2.7 × 1.6</text></svg>",
@@ -343,14 +375,16 @@
     "correct": 1,
     "why": "Add the four partial products: 2 + 0.7 + 1.2 + 0.42 = 4.32.",
     "tip": "Add ALL four parts — the small 0.42 piece counts too.",
+    "tags": [
+      "partial-products",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-19",
     "dom": "NS",
     "diff": 3,
-    "tag": "partial-products",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Which expression gives 2.7 × 1.6 by adding the four partial products from splitting 2.7 = 2 + 0.7 and 1.6 = 1 + 0.6?",
     "opts": [
@@ -362,14 +396,16 @@
     "correct": 2,
     "why": "Each piece of 2.7 is multiplied by each piece of 1.6, giving four products: 2, 1.2, 0.7 and 0.42, which add to 4.32.",
     "tip": "Every part of one factor multiplies every part of the other.",
+    "tags": [
+      "partial-products",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-20",
     "dom": "NS",
     "diff": 3,
-    "tag": "long-division-decimal",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 855 ÷ 6?",
     "opts": [
@@ -381,14 +417,16 @@
     "correct": 2,
     "why": "6 × 142 = 852, leaving 3. 3 ones = 30 tenths, and 30 ÷ 6 = 5 tenths. So 855 ÷ 6 = 142.5.",
     "tip": "Check: 6 × 142.5 = 855.",
+    "tags": [
+      "long-division-decimal",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-21",
     "dom": "NS",
     "diff": 3,
-    "tag": "divide-decimals-fractions",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Which shows 1.5 ÷ 0.03 correctly rewritten with a common denominator, and its value?",
     "opts": [
@@ -400,14 +438,16 @@
     "correct": 1,
     "why": "1.5 = 15/10 = 150/100 and 0.03 = 3/100. With the same denominator, divide the numerators: 150 ÷ 3 = 50.",
     "tip": "Use a common denominator, then divide the numerators.",
+    "tags": [
+      "divide-decimals-fractions",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-22",
     "dom": "NS",
     "diff": 3,
-    "tag": "divide-decimals",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 1.08 ÷ 0.09?",
     "opts": [
@@ -419,14 +459,16 @@
     "correct": 2,
     "why": "108 hundredths ÷ 9 hundredths = 108 ÷ 9 = 12.",
     "tip": "Both numbers are in hundredths, so divide the numbers of hundredths.",
+    "tags": [
+      "divide-decimals",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-23",
     "dom": "NS",
     "diff": 3,
-    "tag": "rewrite-whole-numbers",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Which whole-number division expression has the same value as 7.65 ÷ 1.2?",
     "opts": [
@@ -438,14 +480,16 @@
     "correct": 1,
     "why": "Multiply both numbers by 100: 7.65 × 100 = 765 and 1.2 × 100 = 120. So 7.65 ÷ 1.2 = 765 ÷ 120.",
     "tip": "Multiply BOTH numbers by the same power of 10.",
+    "tags": [
+      "rewrite-whole-numbers",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-24",
     "dom": "NS",
     "diff": 3,
-    "tag": "equivalent-expressions",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Which expression does NOT have the same value as 4.5 ÷ 0.09?",
     "opts": [
@@ -457,14 +501,16 @@
     "correct": 0,
     "why": "The first three each multiply 4.5 and 0.09 by the same factor (10, 100, 1,000), so they all equal 50. 4.5 ÷ 9 changed only the divisor, so it equals 0.5.",
     "tip": "The dividend and divisor must be multiplied by the SAME number.",
+    "tags": [
+      "equivalent-expressions",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-25",
     "dom": "NS",
     "diff": 3,
-    "tag": "playback-speed",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Ichiro plays the same 20-second movie at 0.8x speed. How long does it take?",
     "opts": [
@@ -476,14 +522,16 @@
     "correct": 3,
     "why": "Time = 20 ÷ 0.8 = 200 ÷ 8 = 25 seconds. Slower than normal speed means it takes longer than 20 seconds.",
     "tip": "Slow speeds (less than 1x) make the time longer; check that your answer is more than 20.",
+    "tags": [
+      "playback-speed",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-26",
     "dom": "NS",
     "diff": 4,
-    "tag": "multiply-decimals",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 1.5 × 0.023?",
     "opts": [
@@ -495,14 +543,16 @@
     "correct": 1,
     "why": "15 × 23 = 345. The factors have 1 + 3 = 4 decimal places in all, so 0.0345.",
     "tip": "Total decimal places in the factors = decimal places in the product.",
+    "tags": [
+      "multiply-decimals",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-27",
     "dom": "NS",
     "diff": 4,
-    "tag": "money-rounding",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Blueberries cost $3.98 per pound and clementines cost $2.49 per pound. What is the combined cost of 0.6 lb of blueberries and 1.8 lb of clementines, rounded to the nearest cent?",
     "opts": [
@@ -514,14 +564,16 @@
     "correct": 0,
     "why": "0.6 × 3.98 = 2.388 and 1.8 × 2.49 = 4.482. Total = 6.870, so $6.87.",
     "tip": "Multiply each cost first, add, then round at the end.",
+    "tags": [
+      "money-rounding",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-28",
     "dom": "NS",
     "diff": 4,
-    "tag": "divide-decimals",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 5.62 ÷ 0.05?",
     "opts": [
@@ -533,14 +585,16 @@
     "correct": 2,
     "why": "Multiply both by 100: 562 ÷ 5 = 112.4.",
     "tip": "Rewrite as a whole-number division, then use long division with a decimal quotient.",
+    "tags": [
+      "divide-decimals",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-29",
     "dom": "NS",
     "diff": 4,
-    "tag": "divide-decimals",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "What is 3.6 ÷ 0.04?",
     "opts": [
@@ -552,14 +606,16 @@
     "correct": 3,
     "why": "Multiply both by 100: 360 ÷ 4 = 90.",
     "tip": "Write 3.6 as 360 hundredths.",
+    "tags": [
+      "divide-decimals",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   },
   {
     "id": "EU3-30",
     "dom": "NS",
     "diff": 4,
-    "tag": "multi-step",
-    "source": "end-of-unit-3-test-accel-math-6",
     "addedAt": "2026-11-19",
     "q": "Ava buys 4 notebooks at $2.35 each and 3 pens at $1.20 each. She pays with a $20 bill. How much change does she get?",
     "opts": [
@@ -571,6 +627,10 @@
     "correct": 1,
     "why": "Notebooks: 4 × 2.35 = 9.40. Pens: 3 × 1.20 = 3.60. Total 13.00. Change: 20 − 13 = $7.00.",
     "tip": "Find each cost, add them, then subtract from the amount paid.",
+    "tags": [
+      "multi-step",
+      "source-end-of-unit-3-test-accel-math-6"
+    ],
     "module": "end-of-unit-3-test-accel-math-6"
   }
 ]
