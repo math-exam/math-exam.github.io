@@ -291,19 +291,28 @@ function setupForms(): void {
     .join('');
   $('#adDomains').innerHTML = domainChecks;
   $<HTMLInputElement>('#adLength').value = String(TEST_LENGTH);
-  adTags = createChipPicker('#adTagsInput', '#adTagChips', allTags);
-  adModules = createChipPicker('#adModuleInput', '#adModuleChips', allModules);
-  adLessons = createChipPicker('#adLessonInput', '#adLessonChips', allLessons);
-  adDates = createChipPicker('#adDatesInput', '#adDateChips', allDates);
+  adPickers = Object.fromEntries(AD_PICKERS.map(p => [p.key, createChipPicker(p.input, p.chips, p.options)])) as Record<
+    AdFocusKey,
+    ChipPicker
+  >;
 }
 
-const allTags = (): string[] => [...new Set(engine.questions.flatMap(q => q.tags ?? []))].sort();
-const allModules = (): string[] =>
-  [...new Set(engine.questions.map(q => q.module).filter((m): m is string => !!m))].sort();
-const allLessons = (): string[] =>
-  [...new Set(engine.questions.map(q => q.lesson).filter((l): l is string => !!l))].sort();
-const allDates = (): string[] =>
-  [...new Set(engine.questions.map(q => q.addedAt).filter((d): d is string => !!d))].sort();
+function uniqueSorted(values: (string | undefined)[]): string[] {
+  return [...new Set(values.filter((v): v is string => !!v))].sort();
+}
+
+const allTags = (): string[] => uniqueSorted(engine.questions.flatMap(q => q.tags ?? []));
+const allModules = (): string[] => uniqueSorted(engine.questions.map(q => q.module));
+const allLessons = (): string[] => uniqueSorted(engine.questions.map(q => q.lesson));
+const allDates = (): string[] => uniqueSorted(engine.questions.map(q => q.addedAt));
+
+type AdFocusKey = 'tags' | 'modules' | 'lessons' | 'dates';
+const AD_PICKERS: { key: AdFocusKey; input: string; chips: string; options: () => string[] }[] = [
+  { key: 'tags', input: '#adTagsInput', chips: '#adTagChips', options: allTags },
+  { key: 'modules', input: '#adModuleInput', chips: '#adModuleChips', options: allModules },
+  { key: 'lessons', input: '#adLessonInput', chips: '#adLessonChips', options: allLessons },
+  { key: 'dates', input: '#adDatesInput', chips: '#adDateChips', options: allDates }
+];
 
 interface ChipPicker {
   selected: Set<string>;
@@ -341,10 +350,7 @@ function createChipPicker(inputSel: string, chipsSel: string, getOptions: () => 
   return { selected, render };
 }
 
-let adTags: ChipPicker;
-let adModules: ChipPicker;
-let adLessons: ChipPicker;
-let adDates: ChipPicker;
+let adPickers: Record<AdFocusKey, ChipPicker>;
 let ppTags: ChipPicker;
 let pickedPaper: Paper | null = null;
 
@@ -438,10 +444,10 @@ $('#adAssignBtn').addEventListener('click', () => {
   const title = $<HTMLInputElement>('#adTitle').value.trim() || 'Adaptive practice';
   const len = Math.max(5, Math.min(100, Number($<HTMLInputElement>('#adLength').value) || TEST_LENGTH));
   const domains = checks('#adDomains'),
-    tags = [...adTags.selected],
-    modules = [...adModules.selected],
-    lessons = [...adLessons.selected],
-    dates = [...adDates.selected];
+    tags = [...adPickers.tags.selected],
+    modules = [...adPickers.modules.selected],
+    lessons = [...adPickers.lessons.selected],
+    dates = [...adPickers.dates.selected];
   const focus =
     domains.length || tags.length || modules.length || lessons.length || dates.length
       ? { domains, tags, modules, lessons, dates, note: '' }
@@ -453,7 +459,7 @@ $('#adAssignBtn').addEventListener('click', () => {
   void withProgress(adBtn, adGo).then(ok => {
     if (ok) {
       $<HTMLInputElement>('#adTitle').value = '';
-      [adTags, adModules, adLessons, adDates].forEach(p => {
+      Object.values(adPickers).forEach(p => {
         p.selected.clear();
         p.render();
       });
