@@ -42,6 +42,17 @@ export function errorText(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
 
+export async function withLoadingGuard(
+  body: () => Promise<void>,
+  formatError: (e: unknown) => string = e => `Something went wrong: ${errorText(e)}`
+): Promise<void> {
+  try {
+    await body();
+  } catch (e) {
+    $('#loadingMsg').textContent = formatError(e);
+  }
+}
+
 export function drawPath(svg: SVGElement, rs: Pick<ResponseRecord, 'diff' | 'isCorrect'>[]): void {
   const w = 640,
     h = 190,

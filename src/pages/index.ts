@@ -14,7 +14,7 @@ import type {
   Session,
   SessionsFile
 } from '../types';
-import { $, domainBars, drawPath, errorText, esc, fmtWhen, setStatus, showOnly } from '../ui';
+import { $, domainBars, drawPath, errorText, esc, fmtWhen, setStatus, showOnly, withLoadingGuard } from '../ui';
 
 const show = (id: string) => showOnly(['signin', 'loading', 'home', 'quiz', 'results'], id);
 
@@ -53,7 +53,7 @@ async function main(): Promise<void> {
   const staticData = loadStatic();
   user = await boot();
   show('loading');
-  try {
+  await withLoadingGuard(async () => {
     ({ engine, papers } = await staticData);
     ids = await openAppFolder();
     [current, sessions, assignments] = await Promise.all([
@@ -63,9 +63,7 @@ async function main(): Promise<void> {
     ]);
     renderHome();
     show('home');
-  } catch (e) {
-    $('#loadingMsg').textContent = `Something went wrong: ${errorText(e)}`;
-  }
+  });
 }
 
 function firstName(): string {

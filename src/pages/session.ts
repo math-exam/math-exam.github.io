@@ -4,7 +4,7 @@ import * as drive from '../drive';
 import { type Engine, sessionStatus } from '../engine';
 import { openAppFolder } from '../store';
 import type { CurrentFile, ResponseRecord, Session, SessionsFile } from '../types';
-import { $, domainBars, drawPath, errorText, esc, showOnly } from '../ui';
+import { $, domainBars, drawPath, errorText, esc, showOnly, withLoadingGuard } from '../ui';
 
 const show = (id: string) => showOnly(['signin', 'loading', 'detail'], id);
 const params = new URLSearchParams(location.search);
@@ -18,7 +18,7 @@ async function main(): Promise<void> {
   const staticData = loadStatic();
   await boot();
   show('loading');
-  try {
+  await withLoadingGuard(async () => {
     ({ engine } = await staticData);
     if (!sessionId) throw new Error('Session not found.');
     const ids = await openAppFolder();
@@ -46,9 +46,7 @@ async function main(): Promise<void> {
         }
       } catch {}
     }, 5000);
-  } catch (e) {
-    $('#loadingMsg').textContent = errorText(e);
-  }
+  }, errorText);
 }
 
 function render(): void {

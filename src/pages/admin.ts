@@ -5,7 +5,7 @@ import * as drive from '../drive';
 import { Engine, newId, sessionStatus } from '../engine';
 import { type FileIds, openAppFolder, updateJson } from '../store';
 import type { Assignment, AssignmentsFile, CurrentFile, Paper, Session, SessionsFile } from '../types';
-import { $, ago, domainBars, drawPath, errorText, esc, fmtWhen, setStatus, showOnly } from '../ui';
+import { $, ago, domainBars, drawPath, errorText, esc, fmtWhen, setStatus, showOnly, withLoadingGuard } from '../ui';
 
 const show = (id: string) => showOnly(['signin', 'loading', 'main'], id);
 
@@ -22,7 +22,7 @@ async function main(): Promise<void> {
   const staticData = loadStatic();
   user = await boot();
   show('loading');
-  try {
+  await withLoadingGuard(async () => {
     ({ engine, papers } = await staticData);
     ids = await openAppFolder();
     $('#meEmail').textContent = user.emailAddress;
@@ -31,9 +31,7 @@ async function main(): Promise<void> {
     show('main');
     setInterval(pollLive, 4000);
     setInterval(loadAll, 30_000);
-  } catch (e) {
-    $('#loadingMsg').textContent = `Something went wrong: ${errorText(e)}`;
-  }
+  });
 }
 
 async function loadAll(): Promise<void> {
