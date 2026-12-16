@@ -4,14 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{APP_NAME}} — Admin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    {{include:head-links.html}}
   </head>
   <body>
     <div class="wrap wide">
@@ -151,15 +144,9 @@
           </section>
         </div>
       </div>
-      <footer class="site-foot">
-        <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a>
-      </footer>
+      {{include:footer.html}}
     </div>
     <script src="admin.js"></script>
-    <div id="update-notification" class="hide">
-      <p>New version available</p>
-      <button id="update-btn" class="btn small">Refresh</button>
-    </div>
-    <script src="sw-register.js"></script>
+    {{include:sw-update.html}}
   </body>
 </html>

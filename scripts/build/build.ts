@@ -13,6 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 const QUESTIONS_DIR = path.join(ROOT, 'data', 'questions');
 const PAPERS_DIR = path.join(ROOT, 'data', 'papers');
 const HTML_DIR = path.join(ROOT, 'src', 'html');
+const PARTIALS_DIR = path.join(HTML_DIR, 'partials');
 const PAGES_DIR = path.join(ROOT, 'src', 'pages');
 
 const watch = process.argv.includes('--watch');
@@ -57,12 +58,30 @@ function buildData(): void {
   console.log(`bank: ${questions.length} questions, ${papers.length} papers`);
 }
 
+function loadPartials(): Map<string, string> {
+  const partials = new Map<string, string>();
+  if (fs.existsSync(PARTIALS_DIR)) {
+    for (const f of fs.readdirSync(PARTIALS_DIR)) partials.set(f, fs.readFileSync(path.join(PARTIALS_DIR, f), 'utf8'));
+  }
+  return partials;
+}
+
 function buildHtml(): void {
+  const partials = loadPartials();
   for (const f of fs.readdirSync(HTML_DIR)) {
     const src = path.join(HTML_DIR, f);
-    if (f.endsWith('.html'))
-      fs.writeFileSync(path.join(DIST, f), fs.readFileSync(src, 'utf8').replaceAll('{{APP_NAME}}', APP_NAME));
-    else if (f.endsWith('.css') || f.endsWith('.json')) fs.copyFileSync(src, path.join(DIST, f));
+    if (fs.statSync(src).isDirectory()) continue;
+    if (f.endsWith('.html')) {
+      const html = fs
+        .readFileSync(src, 'utf8')
+        .replaceAll('{{APP_NAME}}', APP_NAME)
+        .replace(/\{\{include:([\w.-]+)\}\}/g, (_, name: string) => {
+          const partial = partials.get(name);
+          if (partial === undefined) throw new Error(`${f} includes unknown partial "${name}"`);
+          return partial;
+        });
+      fs.writeFileSync(path.join(DIST, f), html);
+    } else if (f.endsWith('.css') || f.endsWith('.json')) fs.copyFileSync(src, path.join(DIST, f));
   }
 }
 
@@ -132,7 +151,7 @@ async function main(): Promise<void> {
   const ctx = await esbuild.context(options);
   await ctx.watch();
   for (const dir of [HTML_DIR, QUESTIONS_DIR, PAPERS_DIR]) {
-    fs.watch(dir, () => rebuildAssets());
+    fs.watch(dir, { recursive: dir === HTML_DIR }, () => rebuildAssets());
   }
   const { port: p } = await ctx.serve({ servedir: DIST, port });
   console.log(`Serving http://localhost:${p}/`);
