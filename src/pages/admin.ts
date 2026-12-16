@@ -159,10 +159,15 @@ function renderAssignments(): void {
     const btn = document.createElement('button');
     btn.className = 'btn ghost small';
     btn.textContent = 'Remove';
-    btn.addEventListener('click', () =>
-      mutate(x => {
-        x.assignments = x.assignments.filter(y => y.id !== a.id);
-      })
+    btn.addEventListener(
+      'click',
+      () =>
+        void withProgress(
+          btn,
+          mutate(x => {
+            x.assignments = x.assignments.filter(y => y.id !== a.id);
+          })
+        )
     );
     row.querySelector('.inline-form')!.appendChild(btn);
     box.appendChild(row);
@@ -361,6 +366,33 @@ $('#ppCancelBtn').addEventListener('click', () => {
   $('#paperPicked').classList.add('hide');
 });
 
+function withProgress(btn: HTMLButtonElement, promise: Promise<boolean>): Promise<boolean> {
+  btn.dataset.label = btn.dataset.label ?? btn.textContent ?? '';
+  btn.disabled = true;
+  const dark = btn.classList.contains('ghost') ? ' dark' : '';
+  btn.innerHTML = `<span class="spinner${dark}"></span>`;
+  return promise.then(ok => {
+    if (!ok) {
+      btn.disabled = false;
+      btn.textContent = btn.dataset.label ?? '';
+    }
+    return ok;
+  });
+}
+
+function markSuccess(btn: HTMLButtonElement, after?: () => void): void {
+  $('#activeTestsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const original = btn.dataset.label ?? '';
+  btn.disabled = true;
+  btn.textContent = '✓ Added';
+  setTimeout(() => {
+    btn.disabled = false;
+    btn.textContent = original;
+    delete btn.dataset.label;
+    if (after) after();
+  }, 15000);
+}
+
 $('#ppAddBtn').addEventListener('click', () => {
   if (!pickedPaper) return;
   const title = $<HTMLInputElement>('#ppTitle').value.trim() || pickedPaper.title;
@@ -385,10 +417,13 @@ $('#ppAddBtn').addEventListener('click', () => {
     : mutate(a => {
         a.assignments.push({ ...base(title), kind: 'paper', paperId: pickedPaper!.id });
       }, `Added "${title}".`);
-  void go.then(ok => {
+  const btn = $<HTMLButtonElement>('#ppAddBtn');
+  void withProgress(btn, go).then(ok => {
     if (ok) {
-      pickedPaper = null;
-      $('#paperPicked').classList.add('hide');
+      markSuccess(btn, () => {
+        pickedPaper = null;
+        $('#paperPicked').classList.add('hide');
+      });
     }
   });
 });
@@ -405,15 +440,18 @@ $('#adAssignBtn').addEventListener('click', () => {
     domains.length || tags.length || modules.length || lessons.length || dates.length
       ? { domains, tags, modules, lessons, dates, note: '' }
       : null;
-  void mutate(a => {
+  const adBtn = $<HTMLButtonElement>('#adAssignBtn');
+  const adGo = mutate(a => {
     a.assignments.push({ ...base(title), kind: 'adaptive', focus, testLength: len });
-  }, `Added "${title}".`).then(ok => {
+  }, `Added "${title}".`);
+  void withProgress(adBtn, adGo).then(ok => {
     if (ok) {
       $<HTMLInputElement>('#adTitle').value = '';
       [adTags, adModules, adLessons, adDates].forEach(p => {
         p.selected.clear();
         p.render();
       });
+      markSuccess(adBtn);
     }
   });
 });

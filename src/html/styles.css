@@ -214,6 +214,24 @@ select:focus {
   font-size: 0.85rem;
   color: var(--muted);
 }
+.spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+.spinner.dark {
+  border-color: rgba(79, 70, 229, 0.25);
+  border-top-color: var(--indigo);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 .tag-chips {
   display: flex;
   flex-wrap: wrap;
