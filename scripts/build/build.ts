@@ -68,21 +68,23 @@ function buildHtml(): void {
 
 const STATIC_SCRIPTS = ['sw.js', 'sw-register.js'];
 
-function copyStaticScripts(): void {
+function copyStaticScripts(buildId: string): void {
   for (const f of STATIC_SCRIPTS) {
     const src = path.join(HTML_DIR, f);
     if (fs.existsSync(src)) {
-      fs.copyFileSync(src, path.join(DIST, f));
+      const content = fs.readFileSync(src, 'utf8').replaceAll('__BUILD_ID__', buildId);
+      fs.writeFileSync(path.join(DIST, f), content);
       console.log(`copied ${f} to dist`);
     }
   }
 }
 
-function generateBuildInfo(): void {
+function generateBuildInfo(): { commit: string; builtAt: string } {
   const commit = execSync('git rev-parse --short HEAD', { cwd: ROOT, encoding: 'utf8' }).trim();
-  const buildInfo = { commit: commit, builtAt: new Date().toISOString() };
-  fs.writeFileSync(path.join(DIST, 'buildinfo.js'), `var BUILD_INFO=${JSON.stringify(buildInfo, null, 2)}`);
+  const builtAt = new Date().toISOString();
+  fs.writeFileSync(path.join(DIST, 'buildinfo.js'), `var BUILD_INFO=${JSON.stringify({ commit, builtAt }, null, 2)}`);
   console.log(`buildinfo: commit=${commit}`);
+  return { commit, builtAt };
 }
 
 function typecheck(): void {
@@ -94,8 +96,8 @@ function rebuildAssets(): void {
   try {
     buildData();
     buildHtml();
-    copyStaticScripts();
-    generateBuildInfo();
+    const { commit, builtAt } = generateBuildInfo();
+    copyStaticScripts(`${commit}-${Date.parse(builtAt)}`);
   } catch (e) {
     console.error(String(e));
     if (!watch) process.exit(1);
